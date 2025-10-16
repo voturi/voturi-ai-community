@@ -1,19 +1,15 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { SendIcon } from 'lucide-react';
 import { ChatMessage } from '@/app/chat-video/page';
 
 interface ChatWindowProps {
   messages: ChatMessage[];
-  onSendMessage: (content: string, type?: 'text' | 'image', imageUrl?: string) => void;
+  onSendMessage?: (content: string, type?: 'text' | 'image', imageUrl?: string) => void;
 }
 
-const ChatWindow: React.FC<ChatWindowProps> = ({ messages, onSendMessage }) => {
-  const [inputValue, setInputValue] = useState('');
-  const [isTyping, setIsTyping] = useState(false);
+const ChatWindow: React.FC<ChatWindowProps> = ({ messages }) => {
+  const [isTyping] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const scrollToBottom = () => {
@@ -24,16 +20,6 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ messages, onSendMessage }) => {
     scrollToBottom();
   }, [messages]);
 
-  const handleSendMessage = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (inputValue.trim()) {
-      onSendMessage(inputValue.trim());
-      setInputValue('');
-      setIsTyping(true);
-      // Stop typing indicator after AI responds
-      setTimeout(() => setIsTyping(false), 1500);
-    }
-  };
 
   const formatTime = (date: Date) => {
     return date.toLocaleTimeString('en-US', { 
@@ -71,6 +57,7 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ messages, onSendMessage }) => {
             >
               {message.type === 'image' && message.imageUrl && (
                 <div className="mb-2">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img 
                     src={message.imageUrl} 
                     alt="Uploaded content" 
