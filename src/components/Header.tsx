@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-import { SearchIcon, SunIcon, MoonIcon, FilterIcon, TerminalIcon, HelpCircle } from 'lucide-react';
+import { SearchIcon, SunIcon, MoonIcon, FilterIcon, TerminalIcon, HelpCircle, MessageSquareIcon } from 'lucide-react';
 import { PromptTemplate } from '@/types';
 import TutorialModal from './TutorialModal';
 
